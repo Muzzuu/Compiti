@@ -31,21 +31,26 @@ class AuthService {
         const verificationLink = `${ENVIRONMENT.URL_BACKEND}/api/auth/verify/${verificationToken}`;
 
   
-        await transporter.sendMail({
-            from: `"Compiti" <${ENVIRONMENT.GMAIL_USER}>`,
-            to: email,
-            subject: 'Verifica tu cuenta - Gestor de Tareas',
-            html: `
-                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
-                    <h2 style="color: #2563eb;">¡Hola ${nombre}!</h2>
-                    <p>Gracias por registrarte en nuestra aplicación. Para activar tu cuenta, hacé clic en el siguiente botón:</p>
-                    <a href="${verificationLink}" style="display: inline-block; padding: 12px 24px; background-color: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 16px 0;">
-                        Verificar mi cuenta
-                    </a>
-                    <p style="font-size: 12px; color: #6b7280;">Si el botón no funciona, copiá y pegá este enlace en tu navegador:<br>${verificationLink}</p>
-                </div>
-            `
-        });
+       try {
+            await transporter.sendMail({
+                from: `"Compiti" <${ENVIRONMENT.GMAIL_USER}>`,
+                to: email,
+                subject: 'Verifica tu cuenta - Compiti',
+                html: `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px;">
+                        <h2 style="color: #2563eb;">¡Hola ${nombre}!</h2>
+                        <p>Gracias por registrarte en nuestra aplicación. Para activar tu cuenta, hacé clic en el siguiente botón:</p>
+                        <a href="${verificationLink}" style="display: inline-block; padding: 12px 24px; background-color: #2563eb; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 16px 0;">
+                            Verificar mi cuenta
+                        </a>
+                        <p style="font-size: 12px; color: #6b7280;">Si el botón no funciona, copiá y pegá este enlace en tu navegador:<br>${verificationLink}</p>
+                    </div>
+                `
+            });
+        } catch (error) {
+            console.log("No se pudo enviar el correo en producción:", error.message);
+            console.log(`Link de verificación para ${email}: ${verificationLink}`);
+        }
 
         return {
             id: newUser._id,
