@@ -1,0 +1,26 @@
+{
+  "name": "clase-10",
+  "version": "1.0.0",
+  "description": "Proyecto de prueba utn",
+  "main": "mail.js",
+  "scripts": {
+    "start": "node ./src/main.js",
+    "dev": "node --watch ./src/main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "cata muzzu",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "mongose": "^0.0.2-security",
+    "nodemailer": "^10.6.7",
+    "uuid": "^14.0.3"
+  }
+}
