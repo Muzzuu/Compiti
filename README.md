@@ -121,3 +121,12 @@ npm run dev
 
 - **API en producción (Render):** `https://TU-URL-DE-RENDER.onrender.com`
 - **Frontend (Vercel):** `https://TU-URL-DE-VERCEL.vercel.app`
+
+-----------------------------------------------------------------
+
+# Usuario de prueba 
+**Email**
+- catalinamuzzupappa18@gmail.com
+
+**Contraseña**
+- 741852
